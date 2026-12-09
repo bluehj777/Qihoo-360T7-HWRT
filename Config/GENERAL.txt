@@ -118,12 +118,13 @@ CONFIG_FEED_routing=n
 CONFIG_FEED_telephony=n
 
 # =========================================================
-# 6. 编译与镜像构建参数调整（注意保留 INITRAMFS 以产出 360 T7 救砖/过渡必备的 recovery.itb）
+# 6. 编译与镜像构建参数调整（关闭 INITRAMFS，由新版 hanwckf Web U-Boot 直接刷写 sysupgrade.itb）
 # =========================================================
 CONFIG_CCACHE=y
 CONFIG_DEVEL=y
 CONFIG_TARGET_MULTI_PROFILE=y
 CONFIG_TARGET_PER_DEVICE_ROOTFS=y
+CONFIG_TARGET_ROOTFS_INITRAMFS=n
 
 # =========================================================
 # 7. 内核驱动模块调整 (=y，仅保留网络、DSA、MTD 与纯血 nftables 核心模块，彻底剔除 USB/外部文件系统)
