@@ -20,7 +20,7 @@ on:
       WRT_DEVICE:
         required: true
         type: string
-      # 自建软件源下的机型专属子目录名（如 360t7）
+      # 自建软件源下的机型专属子目录名（如 qihoo-360-t7）
       WRT_MIRROR_DIR:
         required: true
         type: string
@@ -366,10 +366,10 @@ jobs:
             STAGE_DIR="./mirror_stage/snapshots"
             rm -rf ./mirror_stage
             if [[ "$WRT_FMT" == "APK" ]]; then
-              TARGET_PKG_DEST="$STAGE_DIR/targets/$WRT_TARGET/$WRT_SUBTARGET/packages-apk"
+              TARGET_PKG_DEST="$STAGE_DIR/targets/$WRT_TARGET/$WRT_SUBTARGET/$WRT_MIRROR_DIR/packages_apk"
               ARCH_PKG_DEST="$STAGE_DIR/packages/$WRT_ARCH/$WRT_MIRROR_DIR/apk"
             else
-              TARGET_PKG_DEST="$STAGE_DIR/targets/$WRT_TARGET/$WRT_SUBTARGET/packages"
+              TARGET_PKG_DEST="$STAGE_DIR/targets/$WRT_TARGET/$WRT_SUBTARGET/$WRT_MIRROR_DIR/packages"
               ARCH_PKG_DEST="$STAGE_DIR/packages/$WRT_ARCH/$WRT_MIRROR_DIR"
             fi
 

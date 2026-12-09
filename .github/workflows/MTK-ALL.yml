@@ -59,7 +59,7 @@ jobs:
       # 设备标识
       WRT_DEVICE: Qihoo_360T7
       # 自建软件源机型目录名
-      WRT_MIRROR_DIR: 360t7
+      WRT_MIRROR_DIR: qihoo-360-t7
       # 自建软件源根地址（默认使用占位域名，刷机后通过 set-mirror 命令替换真实域名）
       WRT_MIRROR_URL: https://xxx.xxxx.xxx/mirror/open/Immortalwrt/snapshots
       # 默认主题

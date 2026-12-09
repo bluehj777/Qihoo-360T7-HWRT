@@ -41,7 +41,7 @@ MAKE
 		grep -q "^CONFIG_FEED_telephony=y" ./.config && ENABLED_FEEDS+=("telephony")
 
 		MIRROR_BASE="${WRT_MIRROR_URL%/}"
-		MIRROR_SUBDIR="${WRT_MIRROR_DIR:-360t7}"
+		MIRROR_SUBDIR="${WRT_MIRROR_DIR:-qihoo-360-t7}"
 
 		# 按当前固件包管理格式（APK 或 IPK）写入对应的自建源地址（公开仓库默认写入占位域名防隐私泄露）
 		if [ -n "$MIRROR_BASE" ]; then
@@ -49,7 +49,7 @@ MAKE
 				{
 					echo 'mkdir -p /etc/apk/repositories.d'
 					echo 'cat << "EOF" > /etc/apk/repositories.d/distfeeds.list'
-					echo "${MIRROR_BASE}/targets/${WRT_TARGET}/${WRT_SUBTARGET}/packages-apk/packages.adb"
+					echo "${MIRROR_BASE}/targets/${WRT_TARGET}/${WRT_SUBTARGET}/${MIRROR_SUBDIR}/packages_apk/packages.adb"
 					for FEED in "${ENABLED_FEEDS[@]}"; do
 						echo "${MIRROR_BASE}/packages/${WRT_ARCH}/${MIRROR_SUBDIR}/apk/${FEED}/packages.adb"
 					done
@@ -75,7 +75,7 @@ MAKE
 				{
 					echo 'mkdir -p /etc/opkg'
 					echo 'cat << "EOF" > /etc/opkg/distfeeds.conf'
-					echo "src/gz immortalwrt_kmods ${MIRROR_BASE}/targets/${WRT_TARGET}/${WRT_SUBTARGET}/packages"
+					echo "src/gz immortalwrt_kmods ${MIRROR_BASE}/targets/${WRT_TARGET}/${WRT_SUBTARGET}/${MIRROR_SUBDIR}/packages"
 					for FEED in "${ENABLED_FEEDS[@]}"; do
 						echo "src/gz immortalwrt_${FEED} ${MIRROR_BASE}/packages/${WRT_ARCH}/${MIRROR_SUBDIR}/${FEED}"
 					done
